@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ML Prediction</title>
+</head>
+<body>
+
+<h2>Enter Input Values</h2>
+
+<form action="/predict" method="post">
+
+    <!-- If features available -->
+    {% if features %}
+        {% for f in features %}
+            <label>{{f}}</label><br>
+            <input type="text" name="{{f}}" required><br><br>
+        {% endfor %}
+    {% else %}
+        <!-- fallback (manual inputs) -->
+        <input type="text" name="f1" placeholder="Feature 1"><br>
+        <input type="text" name="f2" placeholder="Feature 2"><br>
+        <input type="text" name="f3" placeholder="Feature 3"><br>
+        <input type="text" name="f4" placeholder="Feature 4"><br>
+    {% endif %}
+
+    <button type="submit">Predict</button>
+</form>
+
+<h3>{{ prediction_text }}</h3>
+
+</body>
+</html
